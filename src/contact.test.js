@@ -26,12 +26,14 @@ assert(!mailto.includes("★"), `mailto must not contain a raw star, got: ${mail
 // try-first wiring, the success copy and the role=status note.
 const contactSrc = read("./components/ContactSection.jsx");
 for (const token of [
-  "Let's make the hire",
+  "Have an interesting problem to solve?",
   "window.location.href",
   'role="status"',
   "'/api/contact'",
-  "Sent — thank you. I'll reply within 2 days.",
+  "Sent — thank you.",
+  "Delivered to my inbox. I reply within 2 days",
   "validateContact",
+  "/api/contact",
 ]) {
   assert(contactSrc.includes(token), `ContactSection.jsx missing: ${token}`);
 }

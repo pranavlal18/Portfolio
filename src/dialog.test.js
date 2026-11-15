@@ -42,7 +42,7 @@ const dialogExpect = [
   "clientY",
   "onCancel",
   '[data-slug="',
-  "Private repo · Live in production",
+  "Private repo",
   "noopener noreferrer",
   'target="_blank"',
   'className="mrow"',

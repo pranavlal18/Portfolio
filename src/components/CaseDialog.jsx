@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { CASE_STUDIES } from '../content/caseStudies';
 /* eslint-disable react/prop-types -- props are validated by src/dialog.test.js */
 
 /**
@@ -19,9 +20,10 @@ import { useEffect, useRef } from 'react';
  *
  * Footer: GitHub link (new tab + noopener noreferrer) when `detail.github`
  * exists; DudhWala has `github: null`, so it renders the private badge with
- * zero anchors.
+ * zero anchors. The private badge carries no production claim — the case
+ * page for DudhWala marks its production/status copy as unverified.
  */
-const PRIVATE_BADGE = 'Private repo · Live in production';
+const PRIVATE_BADGE = 'Private repo';
 
 export default function CaseDialog({ detail, onClose }) {
   const dialogRef = useRef(null);
@@ -101,6 +103,13 @@ export default function CaseDialog({ detail, onClose }) {
           ) : (
             <p>
               <span className="chip">{PRIVATE_BADGE}</span>
+            </p>
+          )}
+          {CASE_STUDIES[detail.slug]?.route && (
+            <p className="dialog-full-case">
+              <a className="btn-paper btn-compact" href={CASE_STUDIES[detail.slug].route}>
+                Read the full case study →
+              </a>
             </p>
           )}
         </div>

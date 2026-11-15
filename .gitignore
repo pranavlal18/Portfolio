@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local build & verification artifacts (deployment-irrelevant)
+out/
+.agents/
+.taste-skill/
+skills-lock.json
+
+# Résumé candidate awaiting manual review — not for the deployment commit yet
+docs/resume/

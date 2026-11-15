@@ -31,11 +31,11 @@ export const CASE_DETAILS = {
   dudhwala: {
     slug: 'dudhwala',
     title: 'DudhWala',
-    sub: 'Production app · private repo',
+    sub: 'Expo + Supabase · private repo',
     metrics: [
-      { value: 'Live', label: 'in production' },
       { value: 'OTA', label: 'updates via EAS' },
       { value: 'GPS', label: 'delivery tagging' },
+      { value: 'PDF', label: 'customer reports' },
     ],
     bullets: [
       'Owner bulk planner and shop route ordering in one grid',
@@ -84,15 +84,15 @@ export const CASE_DETAILS = {
     title: 'Fake Review Detector',
     sub: 'ML service · 2025',
     metrics: [
-      { value: '86.7%', label: 'accuracy' },
-      { value: '86.5', label: 'F1 score' },
+      { value: '86.7%', label: 'CV accuracy' },
+      { value: '86.5', label: 'CV F1' },
       { value: '5-fold', label: 'cross-validated' },
     ],
     bullets: [
       'TF-IDF logistic-regression pipeline on ~40K reviews',
       'Served over FastAPI with PostgreSQL logging',
-      'Scores ready for storefront moderation',
-      'Evaluation-first workflow with held-out metrics',
+      'Every prediction logged for audit and retraining',
+      'Evaluation-first: 5-fold CV before any prediction shipped',
     ],
     github: 'https://github.com/pranavlal18/fake-review-detector',
   },
@@ -107,8 +107,8 @@ export const CASE_DETAILS = {
     ],
     bullets: [
       'Private show and movie tracker, no account needed',
-      'Supabase persistence with offline-first lists',
-      'FlashList performance with Zustand state',
+      'Offline-first local Supabase with TanStack Query persistence',
+      'FlashList for long lists',
       'TMDb-backed discovery and detail screens',
     ],
     github: 'https://github.com/pranavlal18/bingetime',

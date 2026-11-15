@@ -13,8 +13,8 @@ const app = read("./App.jsx");
 const cssExpect = [
   "--paper:#F6F1E5",
   ".topbar",
-  ".avatar-star",
-  ".stamp",
+  ".poster-collage",
+  ".poster-card",
   ".rail",
   ".wcard",
   ".band",

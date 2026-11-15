@@ -1,4 +1,5 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 /* eslint-disable react/prop-types -- props are validated by src/rails.test.js */
 
 /**
@@ -37,6 +38,7 @@ export default function WorkRail({
   onOpen = () => {},
 }) {
   const railRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
   const drag = useRef({ down: false, sx: 0, sl: 0 });
   const dragged = useRef(false); // travel > 6px during this gesture
   const downCard = useRef(null); // .wcard[data-slug] under pointerdown
@@ -122,6 +124,32 @@ export default function WorkRail({
     if (e.key === 'ArrowLeft') rail.scrollBy({ left: -320 });
   };
 
+  // Battery/CPU saver: posters are the visuals; the MP4s are decorative.
+  // Videos carry preload="none" and no autoPlay: nothing downloads until the
+  // card approaches the viewport — the IntersectionObserver below calls play(),
+  // which is what makes the browser fetch. Off-screen videos are paused on
+  // exit. Browsers without IntersectionObserver simply keep the posters.
+  // Reduced-motion mode mounts poster <img>s instead — nothing to observe.
+  useEffect(() => {
+    if (reducedMotion) return undefined;
+    const rail = railRef.current;
+    if (!rail || typeof IntersectionObserver === 'undefined') return undefined;
+    const videos = rail.querySelectorAll('video.wvis-fill');
+    if (!videos.length) return undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const v = entry.target;
+          if (entry.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    videos.forEach((v) => io.observe(v));
+    return () => io.disconnect();
+  }, [reducedMotion, id]);
+
   const activateGoto = () => {
     const target = document.querySelector(goto.target);
     if (target) target.scrollIntoView({ behavior: 'smooth' });
@@ -159,7 +187,36 @@ export default function WorkRail({
               type="button"
               data-slug={c.slug}
             >
-              <span className={`wvis w${(i % 5) + 1}`}>{c.visual}</span>
+              <span className={`wvis${c.media ? ' wvis-media' : ''} w${(i % 5) + 1}`}>
+                {c.media ? (
+                  reducedMotion ? (
+                    <img
+                      className="wvis-fill"
+                      src={c.media.video.poster}
+                      alt={c.media.posterAlt}
+                      width={c.media.video.width}
+                      height={c.media.video.height}
+                    />
+                  ) : (
+                    <video
+                      className="wvis-fill"
+                      src={c.media.video.src}
+                      poster={c.media.video.poster}
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                      width={c.media.video.width}
+                      height={c.media.video.height}
+                      aria-hidden="true"
+                      tabIndex={-1}
+                      disablePictureInPicture
+                    />
+                  )
+                ) : (
+                  c.visual
+                )}
+              </span>
               <span className="wbody">
                 <span className="chips">
                   {c.chips.map((chip) => (

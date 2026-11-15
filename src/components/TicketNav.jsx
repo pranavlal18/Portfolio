@@ -6,14 +6,14 @@ import { useEffect, useState } from 'react';
 const SPY_IDS = ['work', 'featured', 'about', 'contact'];
 
 /**
- * TicketNav — sticky paper ticket bar (port of the reference nav structure).
- * Brand star + wordmark link to #top, four nav anchors, Hire me CTA.
- * Mobile: menu button toggles `.nav.open`, closes on any link click.
- * Scrollspy sets aria-current on the anchor whose section is in view.
+ * TicketNav — sticky paper ticket bar. Every link points at an absolute
+ * `/#anchor` so it lands on the right section from any route (case pages
+ * included). Scrollspy sets aria-current on the anchor whose section is in view.
  */
 export default function TicketNav() {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState('');
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return undefined;
@@ -31,25 +31,46 @@ export default function TicketNav() {
       io.observe(section);
       return io;
     });
-    return () => observers.forEach((io) => io?.disconnect());
+
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      setProgress(max > 0 ? Math.round((doc.scrollTop / max) * 100) : 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      observers.forEach((io) => io?.disconnect());
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   const closeMenu = () => setOpen(false);
 
   return (
     <div className="topbar">
+      <div
+        className="scroll-progress"
+        role="progressbar"
+        aria-label="Scroll progress"
+        aria-valuenow={progress}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <div className="scroll-progress-fill" style={{ width: `${progress}%` }} />
+      </div>
       <div className="bar">
-        <a className="brand" href="#top" aria-label="Pranav Lal home" onClick={closeMenu}>
+        <a className="brand" href="/" aria-label="Pranav Lal home" onClick={closeMenu}>
           <span className="brand-star" aria-hidden="true">★</span>
           <span>Pranav Lal · Portfolio</span>
         </a>
         <nav className={open ? 'nav open' : 'nav'} id="nav" aria-label="Primary">
-          <a href="#work" aria-current={current === 'work' ? 'true' : undefined} onClick={closeMenu}>Index</a>
-          <a href="#featured" aria-current={current === 'featured' ? 'true' : undefined} onClick={closeMenu}>Work</a>
-          <a href="#about" aria-current={current === 'about' ? 'true' : undefined} onClick={closeMenu}>About</a>
-          <a href="#contact" aria-current={current === 'contact' ? 'true' : undefined} onClick={closeMenu}>Contact</a>
+          <a href="/#work" aria-current={current === 'work' ? 'true' : undefined} onClick={closeMenu}>Index</a>
+          <a href="/#featured" aria-current={current === 'featured' ? 'true' : undefined} onClick={closeMenu}>Work</a>
+          <a href="/#about" aria-current={current === 'about' ? 'true' : undefined} onClick={closeMenu}>About</a>
+          <a href="/#contact" aria-current={current === 'contact' ? 'true' : undefined} onClick={closeMenu}>Contact</a>
         </nav>
-        <a className="btn btn-tang" href="#contact" style={{ marginLeft: '10px' }}>
+        <a className="btn btn-tang" href="/#contact" style={{ marginLeft: '10px' }}>
           Hire me
         </a>
         <button

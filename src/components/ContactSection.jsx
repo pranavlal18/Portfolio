@@ -8,26 +8,19 @@ import { validateContact } from '../lib/validateContact.js';
 const MQ_CHUNK = "Let's build something together ★ Email me ★ ";
 
 /**
- * ContactSection — contact block (port of the reference contact + form,
- * indexq.html lines 235–247 and 289–292): aria-hidden marquee, an email card
- * with real CONTACT links, and a validating form that first tries the
- * /api/contact Resend endpoint and, on any network/HTTP failure, hands off to
- * the visitor's mail app via buildMailto (nothing is stored).
+ * ContactSection — the final section. Keeps the existing dual-path contact flow:
+ * valid POST to /api/contact (Vercel serverless via Resend); if the endpoint is
+ * unreachable or errors, falls back to the visitor's mail client via buildMailto.
+ * Nothing is stored until the real operation succeeds — the status box is only
+ * shown with an honest note ("Sent — thank you" on 200, or "Opening your email
+ * app" on fallback), never with a fabricated success claim.
  *
- * Validation (shared pure rules in src/lib/validateContact.js) mirrors the
- * reference: blur always validates, input revalidates a field only once it is
- * already marked invalid, and submit focuses the first invalid field. On
- * completion the role="status" note is shown — success copy when the endpoint
- * accepted the message, the honest mailto copy otherwise — and focused so
- * keyboard/SR users hear the confirmation instead of being stranded on the
- * submit button.
- *
- * The `#contact` section wrapper lives in App.jsx (aria-labelledby → #contactH).
+ * Validation, loading state and focus behaviour are unchanged from Phase 0.
  */
 export default function ContactSection() {
   const okRef = useRef(null);
   const [errors, setErrors] = useState({ name: '', email: '', message: '' });
-  const [note, setNote] = useState(null); // {title, sub} for the status box
+  const [note, setNote] = useState(null); // {title, sub}
   const [values, setValues] = useState({ name: '', email: '', message: '' });
 
   const validateOne = (name, value) =>
@@ -36,17 +29,13 @@ export default function ContactSection() {
   const handleChange = (name) => (e) => {
     const value = e.target.value;
     setValues((prev) => ({ ...prev, [name]: value }));
-    // Reference behavior: revalidate on input only when already invalid.
     setErrors((prev) =>
       prev[name] ? { ...prev, [name]: validateOne(name, value) } : prev,
     );
   };
 
   const handleBlur = (name) => () => {
-    setErrors((prev) => ({
-      ...prev,
-      [name]: validateOne(name, values[name]),
-    }));
+    setErrors((prev) => ({ ...prev, [name]: validateOne(name, values[name]) }));
   };
 
   const handleSubmit = async (e) => {
@@ -79,20 +68,18 @@ export default function ContactSection() {
       });
       if (res.ok) {
         setNote({
-          title: "Sent — thank you. I'll reply within 2 days.",
-          sub: 'Delivered straight to my inbox — nothing stored here.',
+          title: 'Sent — thank you.',
+          sub: "Delivered to my inbox. I reply within 2 days — silence means it didn't reach me.",
         });
-        // Move focus to the now-visible status box (same timing as before).
         okRef.current?.focus();
         return;
       }
       throw new Error(`contact endpoint returned ${res.status}`);
     } catch {
-      // Endpoint unreachable (static host, offline, 4xx/5xx) → honest fallback.
       window.location.href = buildMailto(payload);
       setNote({
         title: 'Opening your email app — thank you.',
-        sub: 'Nothing was stored.',
+        sub: 'Nothing was stored. Send the draft whenever you are ready.',
       });
       okRef.current?.focus();
     }
@@ -105,75 +92,49 @@ export default function ContactSection() {
       <div className="mq" aria-hidden="true">
         <div>{MQ_CHUNK + MQ_CHUNK}</div>
       </div>
-      <h2 className="sec-title" id="contactH" style={{ marginTop: '18px' }}>
-        {"Let's make the hire."}
-      </h2>
-      <div className="c-grid">
-        <div className="c-card">
-          <h3>{"Prefer email? I'm fast."}</h3>
-          <p style={{ color: 'var(--mut)' }}>
-            {"Share team, problem, timeline — I'll reply with relevant work + availability within 2 days."}
-          </p>
-          <p>
-            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-            <br />
-            <a href={`tel:${CONTACT.phoneNo.replace(/\s+/g, '')}`}>{CONTACT.phoneNo}</a>
-            {' · '}
-            <a href={CONTACT.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-            {' · '}
-            <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </p>
-          <a className="btn btn-paper" href="/resume.pdf" download="Pranav-Lal-Resume.pdf">Download PDF</a>
+
+      <div className="contact-mast reveal">
+        <p className="contact-kicker"><i aria-hidden="true" /> Get in touch</p>
+        <h2 className="sec-title" id="contactH">Have an interesting problem to solve?</h2>
+        <p className="contact-dek">
+          I’m a Python + applied-AI engineer taking on focused work — agents, RAG systems, backend services, review tooling, evaluation harnesses. Reach out with the problem; I’ll reply with how I’d tackle it, what I’d need, and an honest timeline.
+        </p>
+        <div className="contact-actions">
+          <a className="btn btn-ink" href={`mailto:${CONTACT.email}`}>Email me directly ↓</a>
+          <a className="contact-li" href={CONTACT.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a className="contact-li" href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a className="contact-li" href="/resume.pdf" download="Pranav-Lal-Resume.pdf">Download résumé ↓</a>
         </div>
-        <form className="c-card" noValidate onSubmit={handleSubmit}>
+        <p className="contact-meta">
+          <span><b>Based in</b> Thrissur, Kerala · IST</span>
+          <span><b>Replies</b> within 2 days</span>
+          <span><b>Open to</b> focused projects, full-time roles</span>
+        </p>
+      </div>
+
+      <div className="c-grid">
+        <form className="c-card c-form" noValidate onSubmit={handleSubmit} aria-label="Send a message">
           <div ref={okRef} className={note ? 'ok show' : 'ok'} role="status" tabIndex={-1}>
             <b>{note ? note.title : ''}</b>
             <div>{note ? note.sub : ''}</div>
           </div>
+
           <div className={fieldClass('name')}>
-            <label htmlFor="c-name">Name *</label>
-            <input
-              id="c-name"
-              name="name"
-              autoComplete="name"
-              placeholder="Jordan Lee"
-              required
-              value={values.name}
-              onChange={handleChange('name')}
-              onBlur={handleBlur('name')}
-            />
-            <span className="err">{errors.name}</span>
+            <label htmlFor="c-name">Your name *</label>
+            <input id="c-name" name="name" autoComplete="name" placeholder="Jordan Lee" required value={values.name} onChange={handleChange('name')} onBlur={handleBlur('name')} />
+            <span className="err" role="alert">{errors.name}</span>
           </div>
           <div className={fieldClass('email')}>
             <label htmlFor="c-email">Work email *</label>
-            <input
-              id="c-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              placeholder="you@company.com"
-              required
-              value={values.email}
-              onChange={handleChange('email')}
-              onBlur={handleBlur('email')}
-            />
-            <span className="err">{errors.email}</span>
+            <input id="c-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" required value={values.email} onChange={handleChange('email')} onBlur={handleBlur('email')} />
+            <span className="err" role="alert">{errors.email}</span>
           </div>
           <div className={fieldClass('message')}>
-            <label htmlFor="c-message">About the role *</label>
-            <textarea
-              id="c-message"
-              name="message"
-              rows={5}
-              placeholder="Team, goals, timeline…"
-              required
-              value={values.message}
-              onChange={handleChange('message')}
-              onBlur={handleBlur('message')}
-            />
-            <span className="err">{errors.message}</span>
+            <label htmlFor="c-message">The problem, roughly</label>
+            <textarea id="c-message" name="message" rows={5} placeholder="Team, goals, timeline…" required value={values.message} onChange={handleChange('message')} onBlur={handleBlur('message')} />
+            <span className="err" role="alert">{errors.message}</span>
           </div>
-          <button className="btn btn-ink" type="submit">Send message</button>
+          <button className="btn btn-tang" type="submit">Send message →</button>
         </form>
       </div>
     </>
