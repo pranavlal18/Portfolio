@@ -7,7 +7,7 @@
 export default function StickerHero() {
   return (
     <div className="hero" id="work">
-      <p className="kicker"><i aria-hidden="true"></i> Python · Backend · Applied ML</p>
+      <p className="kicker"><i aria-hidden="true"></i> Python, backend, applied AI</p>
 
       <div className="hero-grid">
         <div className="hero-copy">
@@ -17,13 +17,13 @@ export default function StickerHero() {
             <span>and <em>applied AI</em> solutions.</span>
           </h1>
           <p className="lede">
-            LangGraph agents, RAG pipelines and APIs on PostgreSQL — evaluated before release, traced end to end, limits documented.
+            I build LangGraph agents, RAG pipelines and APIs on PostgreSQL. Everything below is evaluated before release and traced end to end.
           </p>
           <div className="hero-cta">
             <a className="btn btn-ink" href="#featured">Explore projects ↓</a>
             <a className="btn btn-paper" href="/resume.pdf" download="Pranav-Lal-Resume.pdf">Download PDF</a>
           </div>
-          <p className="hero-note"><strong>Six featured projects</strong> · MCA, 2025 · Thrissur, Kerala</p>
+          <p className="hero-note"><strong>Six featured projects</strong>, MCA 2025, Thrissur, Kerala</p>
         </div>
 
         {/* Static collage — the six Raea-generated posters, grid = focal point */}

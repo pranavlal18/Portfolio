@@ -4,7 +4,7 @@
 export default function NotFound({ onHome }) {
   return (
     <main id="top" className="wrap nf">
-      <p className="kicker"><i aria-hidden="true"></i> 404 · off the map</p>
+      <p className="kicker"><i aria-hidden="true"></i> 404, off the map</p>
       <h1 className="nf-title" aria-label="Page not found">
         <span>404</span>
         <span className="out">OFF THE</span>

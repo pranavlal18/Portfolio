@@ -54,7 +54,7 @@ function HomePage({ onOpen }) {
           sectionId="featured"
           sectionLabel="Featured work rail"
           title="Six living cards."
-          sub="Each one breathes — rendered from React/TypeScript with Raea. Drag the rail, or open any card."
+          sub="Each one was rendered from React and TypeScript with Raea. Drag the rail, or open any card."
           cases={featuredCases}
           goto={{ target: '#more', label: 'All work →' }}
           onOpen={onOpen}
@@ -65,7 +65,7 @@ function HomePage({ onOpen }) {
           sectionId="more"
           sectionLabel="More work rail"
           title="More projects."
-          sub="Six highlights from the last few years. Click to open the quick case view."
+          sub="Six projects from the past few years. Click to open the quick case view."
           cases={moreCases}
           goto={{ target: '#resume', label: 'Resume ↓' }}
           onOpen={onOpen}

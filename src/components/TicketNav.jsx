@@ -62,7 +62,7 @@ export default function TicketNav() {
       <div className="bar">
         <a className="brand" href="/" aria-label="Pranav Lal home" onClick={closeMenu}>
           <span className="brand-star" aria-hidden="true">★</span>
-          <span>Pranav Lal · Portfolio</span>
+          <span>Pranav Lal</span>
         </a>
         <nav className={open ? 'nav open' : 'nav'} id="nav" aria-label="Primary">
           <a href="/#work" aria-current={current === 'work' ? 'true' : undefined} onClick={closeMenu}>Index</a>

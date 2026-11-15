@@ -1,37 +1,36 @@
 /**
  * ResumeSection — editorial resume card. Content mirrors the verified facts in
- * src/constants/index.js (EXPERIENCE / EDUCATION / CERTIFICATIONS). Download is
- * the only action; the PDF is unchanged. Print scoping lives in index.css.
+ * the portfolio's resume copy (EXPERIENCE, EDUCATION, CERTIFICATIONS). The
+ * download button stays the only action; the PDF is unchanged on purpose.
  */
 const TIMELINE = [
   {
-    when: 'Nov 2025 — Mar 2026',
+    when: 'Nov 2025 to Mar 2026',
     who: 'Software Engineer Trainee',
     where: 'Digicyfr',
-    context: 'Odoo ERP · Next.js',
-    body: 'Customized ERP modules and business workflows; Next.js features, debugging, testing, API integration.',
+    context: 'Odoo ERP and Next.js',
+    body: 'Customized Odoo ERP modules and business workflows. Next.js features, debugging, testing, API integration.',
   },
   {
-    when: 'Jun 2025 — Sep 2025',
+    when: 'Jun 2025 to Sep 2025',
     who: 'Fullstack Developer Intern',
     where: 'Odin Tech',
-    context: 'FastAPI · PostgreSQL',
-    body: 'Backend services and REST integrations; Next.js components; database optimization.',
+    context: 'FastAPI and PostgreSQL',
+    body: 'Built backend services and REST integrations in FastAPI and PostgreSQL. Next.js components, database optimization.',
   },
 ];
 
 const EDUCATION = [
-  { when: '2023 — 2025', who: 'MCA · Vidya Academy', body: 'Focused on software engineering and applied AI.' },
-  { when: '2020 — 2023', who: 'BCA · Christ College (Autonomous)', body: '' },
+  { when: '2023 to 2025', who: 'MCA, Vidya Academy', body: 'Software engineering and applied AI.' },
+  { when: '2020 to 2023', who: 'BCA, Christ College (Autonomous)', body: 'Programming, data structures, databases.' },
 ];
 
-const CERTS = ['AWS Cloud Practitioner Essentials', 'ASAP AI/ML Developer', 'District Winner · Young Innovators Programme'];
+const CERTS = ['AWS Cloud Practitioner Essentials', 'ASAP AI and ML Developer', 'District-level winner, Young Innovators Programme'];
 
 export default function ResumeSection() {
   return (
     <div className="resume reveal">
-      {/* kicker + headline */}
-      <p className="resume-kicker"><i aria-hidden="true"></i> Résumé</p>
+      <p className="resume-kicker"><i aria-hidden="true"></i> Resume</p>
       <h2 className="sec-title" id="resumeH">Track record.</h2>
 
       <div className="resume-grid">
@@ -77,17 +76,17 @@ export default function ResumeSection() {
 
           <h3 className="resume-col-title" style={{ marginTop: 26 }}>Toolkit</h3>
           <div className="toolkit">
-            <div><b>AI &amp; agents</b> LangGraph · LangChain · RAG · ChromaDB</div>
-            <div><b>Backend &amp; data</b> Python · FastAPI · PostgreSQL · Docker</div>
-            <div><b>ML</b> scikit-learn · TF-IDF · Logistic Regression</div>
-            <div><b>Cloud &amp; tools</b> AWS Bedrock · Groq · Langfuse · Git</div>
+            <div><b>AI and agents</b> LangGraph, LangChain, RAG, ChromaDB</div>
+            <div><b>Backend and data</b> Python, FastAPI, PostgreSQL, Docker</div>
+            <div><b>ML</b> scikit-learn, TF-IDF, logistic regression</div>
+            <div><b>Cloud and tools</b> AWS Bedrock, Groq, Langfuse, Git</div>
           </div>
         </div>
       </div>
 
       <div className="resume-actions">
-        <a className="btn btn-ink" href="/resume.pdf" download="Pranav-Lal-Resume.pdf">Download PDF ↓</a>
-        <a className="btn btn-paper" href="#contact">Get in touch →</a>
+        <a className="btn btn-ink" href="/resume.pdf" download="Pranav-Lal-Resume.pdf">Download PDF</a>
+        <a className="btn btn-paper" href="#contact">Get in touch</a>
       </div>
     </div>
   );

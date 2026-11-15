@@ -11,11 +11,13 @@ import { PROJECTS } from '../constants';
 const dudhwala = PROJECTS.find((p) => p.title === 'DudhWala');
 const dudhwalaPrivate = !dudhwala?.github;
 
+// Rail card copy. No production claims; DudhWala stays private-repo and unverified,
+// exactly as its case page marks it.
 export const CASES = {
   fisherman: {
     slug: 'fisherman',
-    visual: 'GO / CAUTION / NO-GO — Kerala coast',
-    chips: ['AI agent · 2026', '9-node LangGraph'],
+    visual: 'GO, CAUTION or NO-GO. Kerala coast.',
+    chips: ['AI agent, 2026', '9-node LangGraph'],
     title: 'Fisherman Safety Agent',
     blurb: 'Live ocean data, ranked fishing zones, Malayalam voice advisories.',
     // Living card visual rendered with Raea (see public/media/cards/).
@@ -35,8 +37,8 @@ export const CASES = {
     slug: 'dudhwala',
     visual: 'Dairy delivery, door to door',
     chips: dudhwalaPrivate
-      ? ['Offline-first', 'Private repo', 'Expo · Supabase']
-      : ['Expo · Supabase', 'Offline-first'],
+      ? ['Private repo', 'Expo and Supabase']
+      : ['Expo and Supabase', 'Dairy ops'],
     title: 'DudhWala',
     blurb: 'Shops, drivers, GPS-tagged deliveries, payments and PDF reports.',
     media: {
@@ -53,7 +55,7 @@ export const CASES = {
   coderag: {
     slug: 'coderag',
     visual: 'Ask any codebase anything',
-    chips: ['RAG · 2025', 'ChromaDB + rerank'],
+    chips: ['RAG, 2025', 'ChromaDB and rerank'],
     title: 'CodeRAG',
     blurb: 'Multi-repo code Q&A with AST chunking and hybrid search.',
     media: {
@@ -70,7 +72,7 @@ export const CASES = {
   salespilot: {
     slug: 'salespilot',
     visual: 'Leads in, outreach out',
-    chips: ['Agent · 2025', 'LangGraph + Postgres'],
+    chips: ['Agent, 2025', 'LangGraph and Postgres'],
     title: 'SalesPilot AI',
     blurb: 'Lead analysis and reviewed outreach over FastAPI and Docker.',
     media: {
@@ -87,7 +89,7 @@ export const CASES = {
   fakereview: {
     slug: 'fakereview',
     visual: 'Fake or original?',
-    chips: ['ML · 2025', '86.7% CV accuracy'],
+    chips: ['ML, 2025', '86.7% CV accuracy'],
     title: 'Fake Review Detector',
     blurb: 'Logistic-regression classifier served over FastAPI.',
     media: {
@@ -103,10 +105,10 @@ export const CASES = {
   },
   bingetime: {
     slug: 'bingetime',
-    visual: 'Your private TV Time',
-    chips: ['Mobile app', 'Expo + Supabase'],
+    visual: 'Your private show and movie tracker',
+    chips: ['Mobile app, Expo', 'Supabase'],
     title: 'BingeTime',
-    blurb: 'Show and movie tracker with TMDb, themes and offline-first lists.',
+    blurb: 'Private show and movie tracker. TMDb-backed discovery, six themes.',
     media: {
       video: {
         src: '/media/cards/bingetime.mp4',
@@ -115,7 +117,7 @@ export const CASES = {
         width: 840,
         height: 440,
       },
-      posterAlt: 'Editorial illustration of three poster cards — MOVIES, SHOWS and DISCOVER — in the BingeTime collage.',
+      posterAlt: 'Editorial illustration of three poster cards, MOVIES, SHOWS and DISCOVER, in the BingeTime collage.',
     },
   },
 };

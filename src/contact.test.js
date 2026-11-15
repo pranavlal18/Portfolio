@@ -26,12 +26,12 @@ assert(!mailto.includes("★"), `mailto must not contain a raw star, got: ${mail
 // try-first wiring, the success copy and the role=status note.
 const contactSrc = read("./components/ContactSection.jsx");
 for (const token of [
-  "Have an interesting problem to solve?",
+  "talk about what you",
   "window.location.href",
   'role="status"',
   "'/api/contact'",
-  "Sent — thank you.",
-  "Delivered to my inbox. I reply within 2 days",
+  "Sent. Thank you.",
+  "Delivered to my inbox. If you don't hear back, assume it didn't arrive.",
   "validateContact",
   "/api/contact",
 ]) {

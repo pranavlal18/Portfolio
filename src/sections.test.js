@@ -61,11 +61,11 @@ for (const token of [
 // Capabilities.jsx: dark ink band, five groups, project links only.
 for (const token of [
   "Technical systems",
-  "Backend Engineering",
-  "Applied AI & Machine Learning",
-  "Frontend Engineering",
-  "Data & Storage",
-  "Systems & Tooling",
+  "Backend engineering",
+  "Applied AI and machine learning",
+  "Frontend engineering",
+  "Data and storage",
+  "Systems and tooling",
 ]) {
   assert(capSrc.includes(token), `Capabilities.jsx missing: ${token}`);
 }
@@ -92,8 +92,8 @@ for (const token of [
   "Odin Tech",
   "Vidya Academy",
   "Christ College",
-  "2023 — 2025",
-  "2020 — 2023",
+  "2023 to 2025",
+  "2020 to 2023",
   "Young Innovators",
   "Download PDF",
   "Get in touch",
@@ -125,7 +125,7 @@ for (const token of [
   "Workbench",
   "Living project cards",
   "Raea",
-  "840 × 440",
+  "840 by 440",
   "30 FPS",
   "3.66 MB",
   "prefers-reduced-motion",

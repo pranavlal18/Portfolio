@@ -14,11 +14,11 @@ export const CASE_DETAILS = {
   fisherman: {
     slug: 'fisherman',
     title: 'Fisherman Safety Agent',
-    sub: 'LangGraph agent · 2026',
+    sub: 'LangGraph agent, 2026',
     metrics: [
       { value: '9 nodes', label: 'pipeline' },
-      { value: 'GO/CAUTION/NO-GO', label: 'decisions' },
-      { value: 'EN + ML', label: 'voice advisories' },
+      { value: 'GO, CAUTION, NO-GO', label: 'decisions' },
+      { value: 'English and Malayalam', label: 'voice advisories' },
     ],
     bullets: [
       'Wave, wind, current, IMD alerts and tide fused per harbor and boat',
@@ -31,7 +31,7 @@ export const CASE_DETAILS = {
   dudhwala: {
     slug: 'dudhwala',
     title: 'DudhWala',
-    sub: 'Expo + Supabase · private repo',
+    sub: 'Expo and Supabase, private repo',
     metrics: [
       { value: 'OTA', label: 'updates via EAS' },
       { value: 'GPS', label: 'delivery tagging' },
@@ -48,10 +48,10 @@ export const CASE_DETAILS = {
   coderag: {
     slug: 'coderag',
     title: 'CodeRAG',
-    sub: 'RAG system · 2025',
+    sub: 'RAG system, 2025',
     metrics: [
       { value: 'Multi', label: 'repos, scoped collections' },
-      { value: 'Hybrid', label: 'dense + BM25 search' },
+      { value: 'Hybrid', label: 'dense and BM25 search' },
       { value: 'Reranked', label: 'cross-encoder results' },
     ],
     bullets: [
@@ -65,7 +65,7 @@ export const CASE_DETAILS = {
   salespilot: {
     slug: 'salespilot',
     title: 'SalesPilot AI',
-    sub: 'Agent workflow · 2025',
+    sub: 'Agent workflow, 2025',
     metrics: [
       { value: '5-step', label: 'lead pipeline' },
       { value: '2', label: 'LLM providers' },
@@ -73,7 +73,7 @@ export const CASE_DETAILS = {
     ],
     bullets: [
       'Lead analysis and personalized outreach with human review gate',
-      'FastAPI + PostgreSQL + Alembic migrations in Docker Compose',
+      'FastAPI, PostgreSQL and Alembic migrations in Docker Compose',
       'Configurable Groq and AWS Bedrock providers',
       'Pydantic validation and Langfuse tracing for reliability',
     ],
@@ -82,7 +82,7 @@ export const CASE_DETAILS = {
   fakereview: {
     slug: 'fakereview',
     title: 'Fake Review Detector',
-    sub: 'ML service · 2025',
+    sub: 'ML service, 2025',
     metrics: [
       { value: '86.7%', label: 'CV accuracy' },
       { value: '86.5', label: 'CV F1' },
@@ -99,7 +99,7 @@ export const CASE_DETAILS = {
   bingetime: {
     slug: 'bingetime',
     title: 'BingeTime',
-    sub: 'Mobile app · Expo',
+    sub: 'Mobile app, Expo',
     metrics: [
       { value: '6', label: 'themes' },
       { value: 'Offline', label: 'lists' },
