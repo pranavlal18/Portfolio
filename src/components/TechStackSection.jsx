@@ -42,7 +42,6 @@ export default function TechStackSection() {
 
   return (
     <section
-      id="stack"
       className="relative bg-[#0E0E10] text-[#F3F0E8] border-b-2 border-[#0E0E10] overflow-x-clip py-16 sm:py-20"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">

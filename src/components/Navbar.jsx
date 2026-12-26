@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import { motion, useScroll, useSpring } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
 
@@ -14,23 +13,38 @@ const NAV_LINKS = [
 export default function Navbar({ theme, onToggleTheme }) {
   const [active, setActive] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 })
+  const progressRef = useRef(null)
 
   useEffect(() => {
     const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(Boolean)
-    const onScroll = () => {
-      const y = window.scrollY + 180
+    let raf = 0
+
+    const update = () => {
+      raf = 0
+      const scrollY = window.scrollY
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / maxScroll))})`
+      }
+      const y = scrollY + 180
       for (let i = sections.length - 1; i >= 0; i--) {
         if (sections[i].offsetTop <= y) {
-          setActive(sections[i].id)
+          setActive((prev) => (prev === sections[i].id ? prev : sections[i].id))
           break
         }
       }
     }
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+
     window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-    return () => window.removeEventListener('scroll', onScroll)
+    update()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
   }, [])
 
   return (
@@ -110,9 +124,10 @@ export default function Navbar({ theme, onToggleTheme }) {
         </div>
       )}
       {/* Scroll-driven acid-lime progress ruler */}
-      <motion.div
+      <div
+        ref={progressRef}
         aria-hidden="true"
-        style={{ scaleX, transformOrigin: '0% 50%' }}
+        style={{ transform: 'scaleX(0)', transformOrigin: '0% 50%' }}
         className="h-[3px] w-full bg-[#E3F545] pointer-events-none"
       />
     </header>

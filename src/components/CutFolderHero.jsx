@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, FolderOpen, X } from 'lucide-react'
 import { HERO_FOLDER_WORK } from '../data/portfolio'
 
@@ -88,8 +87,7 @@ function FolderBoard({ side, tall }) {
   const size = tall ? TALL : WIDE
   const id = `plkb-folder-${side}-${tall ? 'tall' : 'wide'}`
   const d = side === 'back' ? backPath(size) : frontPath(size)
-  const ribs = Array.from({ length: 65 }, (_, i) => `M${16 + i * 12} 0V${size.h}`).join('')
-  const lamp = { 'data-lamp': '', gradientUnits: 'userSpaceOnUse', cx: 96, cy: -10 }
+  const lamp = { 'data-lamp': '', gradientUnits: 'userSpaceOnUse', cx: 112, cy: -10 }
 
   return (
     <svg
@@ -103,20 +101,14 @@ function FolderBoard({ side, tall }) {
           <stop offset="0" stopColor={side === 'back' ? '#C73909' : 'rgba(255,87,25,0.92)'} />
           <stop offset="1" stopColor={side === 'back' ? '#7D1E04' : 'rgba(218,52,8,0.95)'} />
         </linearGradient>
+        <pattern id={`${id}-ribpat`} width="12" height="12" patternUnits="userSpaceOnUse">
+          <rect x="2" y="0" width="2" height="12" fill="rgba(14,14,16,0.16)" />
+          <rect x="0" y="0" width="1.5" height="12" fill="rgba(255,245,217,0.22)" />
+        </pattern>
         <radialGradient id={`${id}-sheen`} {...lamp} r="520">
           <stop offset="0" stopColor="#FFD88A" stopOpacity="0.88" />
           <stop offset="0.4" stopColor="#FF965E" stopOpacity="0.34" />
           <stop offset="1" stopColor="#FF5719" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id={`${id}-ribs`} {...lamp} r="460">
-          <stop offset="0" stopColor="#FFF5D9" stopOpacity="0.55" />
-          <stop offset="0.5" stopColor="#FFF5D9" stopOpacity="0.16" />
-          <stop offset="1" stopColor="#FFF5D9" stopOpacity="0.05" />
-        </radialGradient>
-        <radialGradient id={`${id}-edge`} {...lamp} r="560">
-          <stop offset="0" stopColor="#FFF5D9" />
-          <stop offset="0.35" stopColor="#FFF5D9" stopOpacity="0.65" />
-          <stop offset="1" stopColor="#0E0E10" stopOpacity="0.65" />
         </radialGradient>
         <clipPath id={`${id}-cut`}>
           <path d={d} />
@@ -124,9 +116,8 @@ function FolderBoard({ side, tall }) {
       </defs>
       <path d={d} fill={`url(#${id}-board)`} stroke="#0E0E10" strokeWidth="3.5" />
       <path d={d} fill={`url(#${id}-sheen)`} />
-      <g clipPath={`url(#${id}-cut)`} fill="none">
-        <path d={ribs} stroke="rgba(14,14,16,0.16)" strokeWidth="2" transform="translate(2 0)" />
-        <path d={ribs} stroke={`url(#${id}-ribs)`} strokeWidth="1.6" />
+      <g clipPath={`url(#${id}-cut)`}>
+        <rect x="0" y="0" width={size.w} height={size.h} fill={`url(#${id}-ribpat)`} />
         {side === 'front' && (
           <path
             data-band=""
@@ -135,7 +126,7 @@ function FolderBoard({ side, tall }) {
             d={`M40 0h210l-${size.h * 0.52} ${size.h}h-210ZM276 0h34l-${size.h * 0.52} ${size.h}h-34Z`}
           />
         )}
-        <path d={d} stroke={`url(#${id}-edge)`} strokeWidth="4" />
+        <path d={d} fill="none" stroke="rgba(255,245,217,0.45)" strokeWidth="3" />
       </g>
     </svg>
   )
@@ -150,17 +141,34 @@ export default function CutFolderHero({ onSelectProject }) {
   const rearRef = useRef(null)
   const lidRef = useRef(null)
   const sheetRefs = useRef([])
+  const spaceRef = useRef(null)
   const actRef = useRef({ open: () => {}, look: () => {} })
 
   const [isOpen, setIsOpen] = useState(false)
   const [seen, setSeen] = useState(null)
 
-  const { scrollYProgress } = useScroll({
-    target: rootRef,
-    offset: ['start start', 'end start'],
-  })
-  const stageY = useTransform(scrollYProgress, [0, 1], [0, 72])
-  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 0.94])
+  useEffect(() => {
+    const el = rootRef.current
+    const space = spaceRef.current
+    if (!el || !space) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const rect = el.getBoundingClientRect()
+      const p = clamp(-rect.top / Math.max(1, rect.height))
+      space.style.transform = `translate3d(0,${(p * 72).toFixed(1)}px,0) scale(${(1 - p * 0.06).toFixed(4)})`
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    update()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
 
   useEffect(() => {
     const el = rootRef.current
@@ -178,7 +186,7 @@ export default function CutFolderHero({ onSelectProject }) {
     const swing = new Spring(0, 95, 14)
     const yaw = new Spring(0, 60, 13)
     const pitch = new Spring(0, 60, 13)
-    const lamp = { x: new Spring(0.12, 50, 13), y: new Spring(-0.04, 50, 13) }
+    const lamp = { x: new Spring(0.14, 50, 13), y: new Spring(-0.02, 50, 13) }
     const slips = papers.map((_, i) => {
       const off = Math.abs(i - 2)
       return {
@@ -198,8 +206,12 @@ export default function CutFolderHero({ onSelectProject }) {
     let frame = 0
     let last = 0
     let visible = true
-    let sweep = still ? 1 : 0
+    let sweep = 1
     let pull = null
+    let lastDark = -1
+    let lastLooking = false
+    let lastLx = -999
+    let lastLy = -999
 
     const show = () => {
       const o = swing.at
@@ -245,16 +257,29 @@ export default function CutFolderHero({ onSelectProject }) {
         paper.style.zIndex = `${Math.round(v > 0.05 ? 40 : i + 1)}`
       })
 
-      for (const b of bands) {
-        b.setAttribute('transform', `translate(${(lamp.x.at * 620).toFixed(1)} 0)`)
+      const lx = +(lamp.x.at * 800).toFixed(1)
+      const ly = +(lamp.y.at * (box.tall / unit)).toFixed(1)
+      if (Math.abs(lx - lastLx) > 0.2 || Math.abs(ly - lastLy) > 0.2) {
+        lastLx = lx
+        lastLy = ly
+        for (const b of bands) {
+          b.setAttribute('transform', `translate(${(lamp.x.at * 620).toFixed(1)} 0)`)
+        }
+        for (const g of lamps) {
+          g.setAttribute('cx', `${lx}`)
+          g.setAttribute('cy', `${ly}`)
+        }
       }
-      const lx = lamp.x.at * 800
-      const ly = lamp.y.at * (box.tall / unit)
-      for (const g of lamps) {
-        g.setAttribute('cx', lx.toFixed(1))
-        g.setAttribute('cy', ly.toFixed(1))
+      const nextDark = clamp(most)
+      if (Math.abs(nextDark - lastDark) > 0.002) {
+        lastDark = nextDark
+        el.style.setProperty('--dark', `${nextDark}`)
       }
-      el.style.setProperty('--dark', `${clamp(most)}`)
+      const isLooking = nextDark > 0.01
+      if (isLooking !== lastLooking) {
+        lastLooking = isLooking
+        el.dataset.looking = isLooking ? 'true' : 'false'
+      }
     }
 
     const step = (now) => {
@@ -471,10 +496,7 @@ export default function CutFolderHero({ onSelectProject }) {
       </div>
 
       {/* 3D Perspective Folder Stage */}
-      <motion.div
-        className="cf-space will-change-transform"
-        style={{ y: stageY, scale: stageScale }}
-      >
+      <div ref={spaceRef} className="cf-space">
         <div className="cf-world" ref={worldRef}>
           <div className="cf-back" ref={rearRef}>
             <FolderBoard side="back" />
@@ -537,6 +559,10 @@ export default function CutFolderHero({ onSelectProject }) {
                   <img
                     src={work.image}
                     alt={work.title}
+                    width={work.id === 'fridge' || work.id === 'dudhwala' ? 512 : 600}
+                    height={work.id === 'fridge' || work.id === 'dudhwala' ? 512 : 800}
+                    fetchPriority={i === 4 ? 'high' : 'auto'}
+                    decoding={i === 4 ? 'sync' : 'async'}
                     className={`w-full h-full ${
                       work.id === 'fridge'
                         ? 'object-contain'
@@ -568,7 +594,7 @@ export default function CutFolderHero({ onSelectProject }) {
             />
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Caption controls when inspecting a pulled-out sheet */}
       {currentSheet && (
@@ -614,7 +640,6 @@ export default function CutFolderHero({ onSelectProject }) {
           </button>
         </div>
       )}
-
     </section>
   )
 }

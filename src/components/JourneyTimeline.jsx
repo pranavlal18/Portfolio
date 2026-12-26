@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { JOURNEY } from '../data/portfolio'
-import keralaPalmsArt from '../assets/art/kerala-palms.jpg'
+import keralaPalmsArt from '../assets/art/kerala-palms.webp'
 
 const ENTRY_STYLE = {
   experience: {
@@ -36,7 +36,6 @@ export default function JourneyTimeline() {
 
   return (
     <section
-      id="experience"
       ref={sectionRef}
       className="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-16 border-b-2 border-[var(--ink)] overflow-x-clip"
     >
@@ -106,6 +105,10 @@ export default function JourneyTimeline() {
             <img
               src={keralaPalmsArt}
               alt="Kerala coastal coconut palm trees and setting vermilion-orange sun woodcut illustration"
+              width={720}
+              height={540}
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto rounded-md art-multiply select-none"
               draggable="false"
             />

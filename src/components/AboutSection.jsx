@@ -404,7 +404,6 @@ export default function AboutSection() {
 
   return (
     <section
-      id="about"
       ref={sectionRef}
       className="relative overflow-x-clip border-b-2 border-[var(--ink)] py-16 sm:py-22"
       style={{

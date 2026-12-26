@@ -279,8 +279,8 @@ const Handset = forwardRef(function Handset(_, ref) {
         <path ref={shineRef} className="pc-cord-shine" />
       </svg>
       <div className="pc-handset" ref={bodyRef}>
-        <img className="pc-cast" src={handsetImg} alt="" draggable="false" />
-        <img src={handsetImg} alt="" draggable="false" />
+        <img className="pc-cast" src={handsetImg} alt="" width={421} height={1278} loading="lazy" decoding="async" draggable="false" />
+        <img src={handsetImg} alt="" width={421} height={1278} loading="lazy" decoding="async" draggable="false" />
       </div>
     </div>
   )
@@ -352,7 +352,6 @@ export default function PhoneContact() {
 
   return (
     <section
-      id="contact-form"
       aria-labelledby="pc-title"
       className="pc-section border-t-2 border-[#0E0E10]"
     >
@@ -371,9 +370,6 @@ export default function PhoneContact() {
         <div className="pc-side">
           {payload ? (
             <div ref={statusRef} tabIndex={-1} className="space-y-4 outline-none">
-              <p className="font-mono-ui text-xs font-bold uppercase tracking-widest text-[var(--orange)]">
-                {payload.sentViaApi ? '/ MESSAGE SENT' : '/ DIRECT FALLBACK'}
-              </p>
               <h2 id="pc-title" className="font-display text-4xl sm:text-5xl leading-[0.94]">
                 {payload.sentViaApi ? (
                   <>
@@ -429,9 +425,6 @@ export default function PhoneContact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="pc-form">
-              <p className="font-mono-ui text-xs font-bold uppercase tracking-widest text-[var(--orange)] mb-1">
-                / DIRECT LINE
-              </p>
               <h2 id="pc-title" className="font-display text-4xl sm:text-5xl leading-[0.94] mb-2">
                 GIVE ME A <span className="text-[var(--cobalt)]">RING.</span>
               </h2>

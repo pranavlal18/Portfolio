@@ -24,7 +24,7 @@ export default function SelectedWorkBand({ onSelectProject }) {
   const next = () => setOffset((v) => (v + 1) % SELECTED_WORK.length)
 
   return (
-    <div id="work" ref={bandRef} className="relative overflow-x-clip">
+    <div ref={bandRef} className="relative overflow-x-clip">
       {/* Top wavy cobalt transition */}
       <motion.svg
         style={{ x: topWaveX }}
@@ -44,9 +44,6 @@ export default function SelectedWorkBand({ onSelectProject }) {
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             {/* Heading column */}
             <motion.div style={{ y: headingY }} className="lg:col-span-2 will-change-transform">
-              <p className="font-mono-ui text-xs uppercase tracking-widest text-[#E3F545] mb-2">
-                / FEATURED PROJECTS
-              </p>
               <h2 className="font-display text-4xl sm:text-5xl leading-[0.9]">
                 SELECTED
                 <br />
@@ -63,7 +60,7 @@ export default function SelectedWorkBand({ onSelectProject }) {
               </svg>
             </motion.div>
 
-            {/* Curved card strip */}
+            {/* Tilted card strip */}
             <div className="lg:col-span-10">
               <div className="flex items-center gap-3">
                 <button
@@ -90,6 +87,10 @@ export default function SelectedWorkBand({ onSelectProject }) {
                       <img
                         src={project.image}
                         alt={project.title}
+                        width={600}
+                        height={800}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                       <div

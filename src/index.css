@@ -69,7 +69,7 @@ body {
   transition: background-color 220ms ease, color 220ms ease;
 }
 
-/* Tactile risograph paper grain overlay */
+/* Tactile risograph paper grain overlay (lightweight repeating SVG tile) */
 body::before {
   content: "";
   position: fixed;
@@ -77,8 +77,12 @@ body::before {
   pointer-events: none;
   z-index: 40;
   opacity: var(--grain-opacity);
-  background-image: radial-gradient(var(--ink) 0.55px, transparent 0.55px);
-  background-size: 3px 3px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Ccircle cx='1' cy='1' r='0.65' fill='%230E0E10'/%3E%3Ccircle cx='4' cy='4' r='0.55' fill='%230E0E10'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+html[data-theme="dark"] body::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Ccircle cx='1' cy='1' r='0.65' fill='%23F3F0E8'/%3E%3Ccircle cx='4' cy='4' r='0.55' fill='%23F3F0E8'/%3E%3C/svg%3E");
 }
 
 .font-display {
@@ -90,10 +94,6 @@ body::before {
 
 .font-mono-ui {
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-.font-hand {
-  font-family: "Caveat", "Segoe Print", cursive;
 }
 
 .ink-box {
@@ -248,9 +248,14 @@ html[data-theme="dark"] .art-multiply-framed {
   inset: 0;
   z-index: 1;
   background: rgba(14, 14, 16, 0.45);
-  backdrop-filter: blur(4px);
   opacity: calc(var(--dark) * 0.9);
   pointer-events: none;
+  visibility: hidden;
+}
+
+.cf-hero[data-looking="true"] .cf-veil {
+  visibility: visible;
+  backdrop-filter: blur(4px);
 }
 
 .cf-space {
@@ -560,6 +565,75 @@ html[data-theme="dark"] .art-multiply-framed {
   .pc-cord path { stroke-width: 4; }
   .pc-side { padding: 1.5rem 1.35rem 2rem; }
   .pc-send { justify-self: stretch; }
+}
+
+/* ---------- Concave 3D Curved Gallery (adapted from copy-any-ui) ---------- */
+.cg-section {
+  --persp: 540px;
+  --r: 1080px;
+  --c: 820px;
+  --step: calc(360deg / 21);
+  --gap: 22px;
+  --card-w: calc(2 * var(--r) * sin(var(--step) / 2) - var(--gap));
+  --card-h: calc(var(--card-w) * 1.25);
+
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 24px;
+}
+
+.cg-stage {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  margin-top: 4px;
+  perspective: var(--persp);
+  perspective-origin: 50% 46%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.cg-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--c)) rotateY(0deg);
+  will-change: transform;
+}
+
+.cg-card {
+  position: absolute;
+  left: calc(var(--card-w) / -2);
+  top: calc(var(--card-h) / -2);
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid #0E0E10;
+  box-shadow: 0 22px 44px -18px rgba(8, 12, 38, 0.68);
+  backface-visibility: hidden;
+  transform: rotateY(var(--a)) translateZ(calc(var(--r) * -1));
+}
+
+@media (max-width: 640px) {
+  .cg-section {
+    --persp: 360px;
+    --r: 720px;
+    --c: 540px;
+    --gap: 16px;
+    min-height: 560px;
+  }
+  .cg-stage {
+    height: 320px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
