@@ -493,41 +493,34 @@ export const JOURNEY = [
 export const TECH_STACK = [
   {
     id: 'ai',
-    title: 'Applied AI',
-    items: 'Python · LangGraph · RAG · ChromaDB · Groq · AWS Bedrock',
+    title: 'AI ENGINEERING',
+    summary: 'Building agentic AI systems, RAG pipelines, and production-oriented LLM applications.',
+    items: 'LangChain · LangGraph · RAG · ChromaDB · Vector Search · Embeddings · Semantic Search · Tool Calling · AWS Bedrock · Groq · Langfuse',
     bg: 'var(--ai-tint)',
     icon: 'cpu',
   },
   {
     id: 'backend',
-    title: 'Backend & Data',
-    items: 'Python · FastAPI · PostgreSQL · SQLAlchemy · Alembic · Docker',
+    title: 'BACKEND & DATA',
+    summary: 'Scalable API development, relational databases, schema migrations, and containerized deployment.',
+    items: 'Python · FastAPI · PostgreSQL · SQLAlchemy · Alembic · Docker · REST APIs · AWS Lambda',
     bg: 'var(--be-tint)',
     icon: 'layers',
   },
   {
     id: 'web',
-    title: 'Web & Mobile',
-    items: 'React · Next.js · TypeScript · React Native · Expo · Supabase · SQLite',
+    title: 'WEB & MOBILE',
+    summary: 'Full-stack web development and cross-platform mobile applications with modern frontend technologies.',
+    items: 'TypeScript · React · Next.js · React Native · Expo · Supabase · SQLite · Tailwind CSS',
     bg: 'var(--mb-tint)',
     icon: 'smartphone',
   },
   {
     id: 'ml',
-    title: 'ML & Vision',
-    items: 'scikit-learn · LightGBM · OpenCV · Langfuse · Monte Carlo',
+    title: 'MACHINE LEARNING & DEEP LEARNING',
+    summary: 'Predictive modeling, text classification, computer vision, and data-driven intelligent systems.',
+    items: 'Scikit-learn · LightGBM · Pandas · NumPy · PyTorch · OpenCV · NLP · TF-IDF · Model Evaluation',
     bg: 'var(--ml-tint)',
     icon: 'chart',
   },
-]
-
-export const ARCHIVE_REPOS = [
-  { name: 'salespilot-ai', lang: 'Python', desc: 'LangGraph sales lead analyzer & personalized outreach workflow.' },
-  { name: 'customer-churn', lang: 'Python', desc: 'Telco customer churn ML classifier served via REST API.' },
-  { name: 'focuslog', lang: 'TypeScript', desc: 'Deep-work session tracker & streaks built with React Native (Expo).' },
-  { name: 'bookmark_manager', lang: 'TypeScript', desc: 'Tagged web bookmark organization & fast search system.' },
-  { name: 'StockVision', lang: 'Python', desc: 'Django + yfinance stock dashboards & portfolio insights.' },
-  { name: 'chat-app', lang: 'JavaScript', desc: 'Real-time MERN chat app with Socket.io & JWT auth.' },
-  { name: 'Ai-chatbot-locally-', lang: 'Python', desc: 'Local Ollama-powered conversational chatbot.' },
-  { name: 'Web-Scraper-AI', lang: 'Python', desc: 'Ollama-powered dynamic web scraping & extraction tool.' },
 ]
