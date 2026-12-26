@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, FolderOpen, X } from 'lucide-react'
-import { SELECTED_WORK } from '../data/portfolio'
+import { HERO_FOLDER_WORK } from '../data/portfolio'
 
 /*
  * Adapted from copy-any-ui's `cut-folder` hero block, themed in the PLKB Zine palette:
@@ -141,7 +141,7 @@ function FolderBoard({ side, tall }) {
   )
 }
 
-const FOLDER_WORKS = SELECTED_WORK.slice(0, 5)
+const FOLDER_WORKS = HERO_FOLDER_WORK
 
 export default function CutFolderHero({ onSelectProject }) {
   const rootRef = useRef(null)
@@ -503,28 +503,47 @@ export default function CutFolderHero({ onSelectProject }) {
               className="cf-sheet focus-ring"
             >
               <div className="w-full h-full rounded-[6px] overflow-hidden border-2 border-[#0E0E10] bg-[#FAF8F2] shadow-xl flex flex-col">
-                <div className="px-2.5 py-2 bg-[#FAF8F2] text-[#0E0E10] border-b-2 border-[#0E0E10] text-left shrink-0 flex flex-col gap-0.5">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-mono-ui text-[max(9px,calc(var(--u)*11))] font-bold px-1.5 py-0.5 rounded bg-[#E3F545] text-[#0E0E10] border border-[#0E0E10] leading-none shrink-0">
+                <div
+                  className={`px-2.5 py-2 bg-[#FAF8F2] text-[#0E0E10] border-b-2 border-[#0E0E10] text-left shrink-0 flex flex-col gap-0.5 ${
+                    i < FOLDER_WORKS.length - 1 ? 'pr-[calc(var(--u)*104)] sm:pr-[calc(var(--u)*92)]' : ''
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="font-mono-ui text-[max(9px,calc(var(--u)*10.5))] font-bold px-1.5 py-0.5 rounded bg-[#E3F545] text-[#0E0E10] border border-[#0E0E10] leading-none shrink-0">
                       0{i + 1}
                     </span>
-                    <span className="font-mono-ui text-[max(8px,calc(var(--u)*9.5))] text-neutral-600 truncate leading-none">
-                      {work.tags.slice(0, 2).join(' · ')}
+                    <span className="font-mono-ui text-[max(7.5px,calc(var(--u)*9))] text-neutral-600 truncate leading-none">
+                      {(work.heroTags || work.tags).slice(0, 2).join(' · ')}
                     </span>
                   </div>
-                  <div
-                    className={`font-display text-[max(10.5px,calc(var(--u)*19))] leading-[0.98] mt-0.5 ${
-                      i < FOLDER_WORKS.length - 1 ? 'pr-[calc(var(--u)*108)] sm:pr-[calc(var(--u)*92)]' : ''
-                    }`}
-                  >
+                  <div className="font-display text-[max(10.5px,calc(var(--u)*18.5))] leading-[0.98] mt-0.5">
                     {work.title}
                   </div>
+                  {work.heroSubtitle && (
+                    <div className="font-mono-ui text-[max(7.5px,calc(var(--u)*9))] text-neutral-700 leading-[1.15] line-clamp-2">
+                      {work.heroSubtitle}
+                    </div>
+                  )}
                 </div>
-                <div className="flex-1 relative overflow-hidden bg-[#0E0E10]">
+                <div
+                  className={`flex-1 relative overflow-hidden ${
+                    work.id === 'fridge'
+                      ? 'bg-[#245C45] flex items-center justify-center p-[calc(var(--u)*18)]'
+                      : work.id === 'dudhwala'
+                      ? 'bg-[#2C3B4D]'
+                      : 'bg-[#0E0E10]'
+                  }`}
+                >
                   <img
                     src={work.image}
                     alt={work.title}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${
+                      work.id === 'fridge'
+                        ? 'object-contain'
+                        : work.id === 'dudhwala'
+                        ? 'object-cover object-top'
+                        : 'object-cover'
+                    }`}
                     draggable="false"
                   />
                 </div>
@@ -567,7 +586,7 @@ export default function CutFolderHero({ onSelectProject }) {
               {currentSheet.title}
             </div>
             <div className="font-mono-ui text-xs text-[var(--muted)] mt-1">
-              {currentSheet.tags.join(' · ')}
+              {(currentSheet.heroTags || currentSheet.tags).join(' · ')}
             </div>
           </div>
           <button

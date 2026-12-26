@@ -430,6 +430,34 @@ export const LAB_PROJECTS = [
   },
 ]
 
+export const HERO_FOLDER_WORK = [
+  {
+    ...SELECTED_WORK.find((p) => p.id === 'searescue'),
+    heroSubtitle: 'Computer Vision & Agentic AI',
+    heroTags: ['OpenCV', 'AWS'],
+  },
+  {
+    ...LAB_PROJECTS.find((p) => p.id === 'dudhwala'),
+    heroSubtitle: 'Dairy Distribution System',
+    heroTags: ['React Native', 'Supabase'],
+  },
+  {
+    ...SELECTED_WORK.find((p) => p.id === 'coderag'),
+    heroSubtitle: 'AI Codebase Assistant',
+    heroTags: ['RAG', 'LangGraph'],
+  },
+  {
+    ...LAB_PROJECTS.find((p) => p.id === 'fridge'),
+    heroSubtitle: '3D Kitchen Companion',
+    heroTags: ['Mobile', 'Three.js'],
+  },
+  {
+    ...SELECTED_WORK.find((p) => p.id === 'worldcup'),
+    heroSubtitle: 'Machine Learning & Sports Analytics',
+    heroTags: ['LightGBM', 'Monte Carlo'],
+  },
+]
+
 export const AWARDS = [
   {
     id: 'yip',
