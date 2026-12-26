@@ -465,28 +465,50 @@ export const AWARDS = [
 
 export const JOURNEY = [
   {
-    period: 'Nov 2025 – Mar 2026',
+    type: 'experience',
+    period: 'November 2026 – Present',
+    title: 'Software Developer',
+    org: 'Odin Technologies',
+    detail:
+      'Developing and enhancing the Odin P2P Platform, implementing assigned frontend and backend features, supporting inventory workflows, stock transactions and API integrations, and contributing to bug fixes, testing and code improvements.',
+  },
+  {
+    type: 'certification',
+    period: 'April 2026 – October 2026',
+    title: 'AI/ML Certification',
+    org: 'ASAP Kerala',
+    detail:
+      'Completed an Artificial Intelligence and Machine Learning certification program through ASAP Kerala.',
+  },
+  {
+    type: 'experience',
+    period: 'November 2025 – March 2026',
     title: 'Software Engineer Trainee',
     org: 'Digicyfr',
-    detail: 'Odoo ERP customization, Next.js web applications, API integrations, debugging and testing.',
+    detail:
+      'Odoo ERP customization, Next.js web applications, API integrations, debugging and testing.',
   },
   {
-    period: 'Jun 2025 – Sep 2025',
+    type: 'experience',
+    period: 'June 2025 – September 2025',
     title: 'Fullstack Developer Intern',
-    org: 'Odin Tech',
-    detail: 'FastAPI + PostgreSQL backend services, REST APIs, Next.js UI components and DB optimization.',
+    org: 'Odin Technologies',
+    detail:
+      'FastAPI, PostgreSQL backend services, REST APIs, Next.js UI components and database optimization.',
   },
   {
+    type: 'education',
     period: '2023 – 2025',
     title: 'Master of Computer Applications (MCA)',
     org: 'Vidya Academy of Science & Technology',
-    detail: 'CGPA 8.3',
+    detail: 'CGPA: 8.3',
   },
   {
+    type: 'education',
     period: '2020 – 2023',
     title: 'Bachelor of Computer Applications (BCA)',
     org: 'Christ College (Autonomous), Thrissur',
-    detail: 'CGPA 7.6',
+    detail: 'CGPA: 7.6',
   },
 ]
 
