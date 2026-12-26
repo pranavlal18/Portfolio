@@ -1,75 +1,59 @@
-import { useState } from 'react';
-import TicketNav from './components/TicketNav';
-import StickerHero from './components/StickerHero';
-import WorkRail from './components/WorkRail';
-import CaseDialog from './components/CaseDialog';
-import ArtisanBand from './components/ArtisanBand';
-import ResumeSection from './components/ResumeSection';
-import ContactSection from './components/ContactSection';
-import { CASES, FEATURED, MORE } from './content/cases';
-import { CASE_DETAILS } from './content/caseDetails';
-import { useReveal } from './hooks/useReveal';
-
-const featuredCases = FEATURED.map((slug) => CASES[slug]);
-const moreCases = MORE.map((slug) => CASES[slug]);
+import { useEffect, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
+import Navbar from './components/Navbar'
+import CutFolderHero from './components/CutFolderHero'
+import HeroCollage from './components/HeroCollage'
+import SelectedWorkBand from './components/SelectedWorkBand'
+import FallingLab from './components/FallingLab'
+import CaseStudyBlueprint from './components/CaseStudyBlueprint'
+import AwardsWall from './components/AwardsWall'
+import JourneyTimeline from './components/JourneyTimeline'
+import StackAndAbout from './components/StackAndAbout'
+import PhoneContact from './components/PhoneContact'
+import CobaltFooter from './components/CobaltFooter'
+import CaseStudyModal from './components/CaseStudyModal'
 
 function App() {
-  // Reveal root: .reveal nodes added by later sections animate in once.
-  const revealRef = useReveal();
-  // Open case dialog: rail cards call onOpen(slug); null closes it.
-  const [openSlug, setOpenSlug] = useState(null);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('plkb-theme') || 'light'
+    } catch {
+      return 'light'
+    }
+  })
+  const [activeProject, setActiveProject] = useState(null)
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    try {
+      localStorage.setItem('plkb-theme', theme)
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme])
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
 
   return (
-    <div ref={revealRef}>
-      <TicketNav />
-      <main id="top" className="wrap">
-        <StickerHero />
-        <WorkRail
-          id="rail1"
-          name="featured"
-          sectionId="featured"
-          sectionLabel="Featured work rail"
-          cases={featuredCases}
-          goto={{ target: '#more', label: 'All work! →' }}
-          onOpen={setOpenSlug}
-        />
-        <WorkRail
-          id="rail2"
-          name="more"
-          sectionId="more"
-          sectionLabel="More work rail"
-          title="Handpicked highlights."
-          sub="Spanning the last few years. Click the sides or drag — open any card for the case."
-          cases={moreCases}
-          goto={{ target: '#resume', label: 'Resume ↓' }}
-          onOpen={setOpenSlug}
-        />
-        <CaseDialog
-          detail={openSlug ? CASE_DETAILS[openSlug] : null}
-          onClose={() => setOpenSlug(null)}
-        />
-        <section id="about" aria-labelledby="aboutH">
-          <ArtisanBand />
-        </section>
-        <section id="resume" aria-labelledby="resumeH">
-          <ResumeSection />
-        </section>
-        <section id="contact" className="contact" aria-labelledby="contactH">
-          <ContactSection />
-        </section>
-      </main>
-      <footer>
-        <div className="wrap foot">
-          <span>{'Pranav © 2026'}</span>
-          <span style={{ marginLeft: 'auto', display: 'flex', gap: '14px' }}>
-            <a href="#featured">Work</a>
-            <a href="#resume">Resume</a>
-            <a href="#contact">Contact</a>
-          </span>
-        </div>
-      </footer>
-    </div>
-  );
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] relative">
+        <Navbar theme={theme} onToggleTheme={toggleTheme} />
+        <main>
+          <CutFolderHero onSelectProject={setActiveProject} />
+          <HeroCollage />
+          <SelectedWorkBand onSelectProject={setActiveProject} />
+          <FallingLab onSelectProject={setActiveProject} />
+          <CaseStudyBlueprint onSelectProject={setActiveProject} />
+          <AwardsWall />
+          <JourneyTimeline />
+          <StackAndAbout />
+          <PhoneContact />
+        </main>
+        <CobaltFooter />
+        <CaseStudyModal project={activeProject} onClose={() => setActiveProject(null)} />
+      </div>
+    </MotionConfig>
+  )
 }
 
-export default App;
+export default App
