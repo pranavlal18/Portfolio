@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, FolderOpen, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, FolderOpen, X } from 'lucide-react'
 import { SELECTED_WORK } from '../data/portfolio'
 
 /*
@@ -217,11 +217,14 @@ export default function CutFolderHero({ onSelectProject }) {
         const t = p.out.at
         const v = p.look.at
         const h = p.over.at * clamp(t)
-        const slim = box.w < 700 ? 0.84 : 1
+        const fanStep = Math.min(186, Math.max(108, (box.w - 300 * unit - 32) / (4 * unit)))
+        const topBarClear = box.w < 700 ? 116 : 92
+        const cardBaseTop = box.y + 0.2 * box.tall + 84 * unit
+        const yBase = Math.min(308, Math.max(175, (cardBaseTop - topBarClear) / unit))
         const fan = {
-          x: mix(k * 14, k * 148 * slim, t) * unit,
-          y: mix(-k * 5 + Math.abs(k) * 4, -(285 - k * k * 24) - h * 30, t) * unit,
-          turn: mix(k * 0.5, k * 7.2 * (1 - h * 0.35), t),
+          x: mix(k * 16, k * fanStep, t) * unit,
+          y: mix(-k * 4 + Math.abs(k) * 3, -(yBase - k * k * 14) - h * 28, t) * unit,
+          turn: mix(k * 0.6, k * 6.0 * (1 - h * 0.4), t),
         }
         const size = 400 * unit
         const zoom = EYE / (EYE - NEAR)
@@ -234,9 +237,12 @@ export default function CutFolderHero({ onSelectProject }) {
         const rise = Math.sin(clamp(v) * Math.PI) * (1 - held) * -55 * unit
         const x = mix(fan.x, 0, v) + p.x.at
         const y = mix(fan.y, full.y, v) + p.y.at + rise
-        const z = (6 + i * 5) * unit + smooth((v - 0.25) / 0.75) * NEAR
-        paper.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotate(${mix(fan.turn, 0, v)}deg) scale(${mix(1 + h * 0.02, full.scale, v)})`
-        paper.style.setProperty('--dim', `${clamp((1 - clamp(t)) * 0.26 + (most - clamp(v)) * 0.6)}`)
+        const baseZ = (6 + i * 4.5) * unit
+        const hoverLift = h > 0.05 && most < 0.05 ? Math.min(28 * unit - baseZ, h * 24 * unit) : 0
+        const z = baseZ + hoverLift + smooth((v - 0.25) / 0.75) * NEAR
+        paper.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotate(${mix(fan.turn, 0, v)}deg) scale(${mix(1 + h * 0.03, full.scale, v)})`
+        paper.style.setProperty('--dim', `${clamp((1 - clamp(t)) * 0.24 + (most - clamp(v)) * 0.6)}`)
+        paper.style.zIndex = `${Math.round(v > 0.05 ? 40 : i + 1)}`
       })
 
       for (const b of bands) {
@@ -496,23 +502,31 @@ export default function CutFolderHero({ onSelectProject }) {
               }}
               className="cf-sheet focus-ring"
             >
-              <div className="w-full h-full rounded-[6px] overflow-hidden border-2 border-[#0E0E10] bg-[#0E0E10] shadow-xl flex flex-col">
-                <div className="flex-1 relative overflow-hidden">
+              <div className="w-full h-full rounded-[6px] overflow-hidden border-2 border-[#0E0E10] bg-[#FAF8F2] shadow-xl flex flex-col">
+                <div className="px-2.5 py-2 bg-[#FAF8F2] text-[#0E0E10] border-b-2 border-[#0E0E10] text-left shrink-0 flex flex-col gap-0.5">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-mono-ui text-[max(9px,calc(var(--u)*11))] font-bold px-1.5 py-0.5 rounded bg-[#E3F545] text-[#0E0E10] border border-[#0E0E10] leading-none shrink-0">
+                      0{i + 1}
+                    </span>
+                    <span className="font-mono-ui text-[max(8px,calc(var(--u)*9.5))] text-neutral-600 truncate leading-none">
+                      {work.tags.slice(0, 2).join(' · ')}
+                    </span>
+                  </div>
+                  <div
+                    className={`font-display text-[max(10.5px,calc(var(--u)*19))] leading-[0.98] mt-0.5 ${
+                      i < FOLDER_WORKS.length - 1 ? 'pr-[calc(var(--u)*108)] sm:pr-[calc(var(--u)*92)]' : ''
+                    }`}
+                  >
+                    {work.title}
+                  </div>
+                </div>
+                <div className="flex-1 relative overflow-hidden bg-[#0E0E10]">
                   <img
                     src={work.image}
                     alt={work.title}
                     className="w-full h-full object-cover"
                     draggable="false"
                   />
-                  <span className="absolute top-2.5 left-2.5 font-mono-ui text-xs font-bold px-2 py-0.5 rounded bg-[#E3F545] text-[#0E0E10] border border-[#0E0E10]">
-                    0{i + 1}
-                  </span>
-                </div>
-                <div className="p-3 bg-[#FAF8F2] text-[#0E0E10] border-t-2 border-[#0E0E10] text-left">
-                  <div className="font-display text-xl leading-none truncate">{work.title}</div>
-                  <div className="font-mono-ui text-[10px] text-neutral-600 mt-1 truncate">
-                    {work.tags.join(' · ')}
-                  </div>
                 </div>
               </div>
             </button>
@@ -582,18 +596,6 @@ export default function CutFolderHero({ onSelectProject }) {
         </div>
       )}
 
-      {/* Bottom transition cue into the main editorial HeroCollage */}
-      {!currentSheet && (
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pb-6 flex items-center justify-center">
-          <a
-            href="#overview"
-            className="inline-flex items-center gap-2 font-mono-ui text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full bg-[var(--surface)] border-[1.5px] border-[var(--ink)] shadow-[3px_3px_0_var(--ink)] hover:-translate-y-0.5 transition-transform focus-ring"
-          >
-            <span>Scroll to Portfolio</span>
-            <ArrowDown size={14} className="text-[var(--orange)] animate-bounce" />
-          </a>
-        </div>
-      )}
     </section>
   )
 }
