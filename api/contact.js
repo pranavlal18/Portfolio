@@ -26,7 +26,7 @@ export default async function handler(req, res) {
 
   const name = String(body?.name ?? '').trim()
   const email = String(body?.email ?? '').trim()
-  const note = String(body?.note ?? '').trim()
+  const note = String(body?.note ?? body?.message ?? '').trim()
   const website = String(body?.website ?? '').trim()
 
   // Honeypot trap: silently accept bot submissions without calling Resend.
@@ -52,7 +52,10 @@ export default async function handler(req, res) {
   }
 
   const toEmail = process.env.CONTACT_TO_EMAIL || 'pranavlal18@gmail.com'
-  const fromEmail = process.env.CONTACT_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>'
+  const fromEmail =
+    process.env.CONTACT_FROM_EMAIL ||
+    process.env.CONTACT_FROM ||
+    'Portfolio Contact <onboarding@resend.dev>'
 
   const safeName = escapeHtml(name)
   const safeEmail = escapeHtml(email)
