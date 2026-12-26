@@ -28,8 +28,8 @@ export const PROFILE = {
   linkedinLabel: 'linkedin.com/in/pranavlalkb',
   sideTags: ['AI SYSTEMS', 'WEB APPS', 'MOBILE APPS', 'REAL WORLD'],
   aboutParagraphs: [
-    "I'm an MCA graduate who works at the intersection of applied AI, full-stack development and offline-first mobile apps.",
-    'I enjoy turning messy real-world constraints into working systems, learning new tools, and shipping products that are useful and durable.',
+    "I'm a software developer who builds things that solve real problems, working across applied AI, machine learning, full-stack and cross-platform mobile development.",
+    'From AI agents and predictive models to offline-first mobile apps and interactive experiences, I enjoy the whole process: understanding the problem, figuring out the pieces, and making them work together.',
   ],
 }
 
