@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ExternalLink, X } from 'lucide-react'
+import { ArrowRight, ExternalLink, Lock, X } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 
 export default function CaseStudyModal({ project, onClose }) {
@@ -76,7 +76,7 @@ export default function CaseStudyModal({ project, onClose }) {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap gap-1.5 mb-2">
-                    {project.tags?.map((tag) => (
+                    {(project.badges || project.tags)?.map((tag) => (
                       <span
                         key={tag}
                         className="font-mono-ui text-xs font-bold px-2 py-0.5 rounded bg-[#E3F545] text-[#0E0E10] border border-[#0E0E10]"
@@ -166,7 +166,8 @@ export default function CaseStudyModal({ project, onClose }) {
                     View GitHub Repo
                   </a>
                 ) : (
-                  <span className="font-mono-ui text-xs font-bold px-3.5 py-2.5 rounded border-[1.5px] border-[var(--ink)] bg-[var(--paper-2)] text-[var(--muted)]">
+                  <span className="inline-flex items-center gap-1.5 font-mono-ui text-xs font-bold px-3.5 py-2.5 rounded border-[1.5px] border-[var(--ink)] bg-[var(--paper-2)] text-[var(--muted)]">
+                    <Lock size={13} />
                     Private Repository
                   </span>
                 )}
