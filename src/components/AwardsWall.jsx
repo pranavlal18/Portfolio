@@ -71,9 +71,6 @@ export default function AwardsWall() {
     >
       <div className="grid lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-3">
-          <p className="font-mono-ui text-xs uppercase tracking-widest text-[var(--muted)] mb-2">
-            / RECOGNITION
-          </p>
           <h2 className="font-display text-4xl sm:text-5xl leading-[0.92]">
             AWARDS &amp;
             <br />
