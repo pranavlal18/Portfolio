@@ -1,4 +1,7 @@
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const WINDOW_MS = 10 * 60 * 1000
+const MAX_REQUESTS = 5
+const rateBuckets = new Map()
 
 function escapeHtml(value) {
   return String(value)
@@ -9,14 +12,84 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;')
 }
 
+function stripControls(value) {
+  return String(value).replace(/[\r\n\t]+/g, ' ').trim()
+}
+
+function isAllowedOrigin(req) {
+  const origin = req.headers?.origin
+  if (!origin) return true
+
+  let originHost
+  try {
+    originHost = new URL(origin).host.toLowerCase()
+  } catch {
+    return false
+  }
+
+  const reqHost = String(req.headers?.['x-forwarded-host'] || req.headers?.host || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase()
+  if (reqHost && originHost === reqHost) return true
+
+  const extra = String(process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean)
+  return extra.some((allowed) => {
+    try {
+      return new URL(allowed).host.toLowerCase() === originHost
+    } catch {
+      return allowed === originHost
+    }
+  })
+}
+
+function isRateLimited(ip) {
+  const now = Date.now()
+  const key = ip || 'unknown'
+  const recent = (rateBuckets.get(key) || []).filter((ts) => now - ts < WINDOW_MS)
+  if (recent.length >= MAX_REQUESTS) {
+    rateBuckets.set(key, recent)
+    return true
+  }
+  recent.push(now)
+  rateBuckets.set(key, recent)
+  // Bound map size in long-lived warm instances
+  if (rateBuckets.size > 500) {
+    for (const [k, list] of rateBuckets) {
+      if (list.every((ts) => now - ts >= WINDOW_MS)) rateBuckets.delete(k)
+    }
+  }
+  return false
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST')
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
+  if (!isAllowedOrigin(req)) {
+    return res.status(403).json({ error: 'Forbidden origin' })
+  }
+
+  const ip = String(req.headers?.['x-forwarded-for'] || '').split(',')[0].trim()
+  if (isRateLimited(ip)) {
+    return res.status(429).json({ error: 'Too many messages. Please try again in a few minutes.' })
+  }
+
+  const contentLength = Number(req.headers?.['content-length'] || 0)
+  if (contentLength > 16384) {
+    return res.status(413).json({ error: 'Message payload is too large.' })
+  }
+
   let body = req.body
   if (typeof body === 'string') {
+    if (body.length > 16384) {
+      return res.status(413).json({ error: 'Message payload is too large.' })
+    }
     try {
       body = JSON.parse(body)
     } catch {
@@ -24,8 +97,8 @@ export default async function handler(req, res) {
     }
   }
 
-  const name = String(body?.name ?? '').trim()
-  const email = String(body?.email ?? '').trim()
+  const name = stripControls(body?.name ?? '')
+  const email = stripControls(body?.email ?? '')
   const note = String(body?.note ?? body?.message ?? '').trim()
   const website = String(body?.website ?? '').trim()
 
