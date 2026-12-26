@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ExternalLink, Lock, X } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ExternalLink, Lock, X } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 
 export default function CaseStudyModal({ project, onClose }) {
@@ -44,7 +44,7 @@ export default function CaseStudyModal({ project, onClose }) {
                   project.id === 'bingetime'
                     ? 'bg-[#F3F0E8] p-6'
                     : project.id === 'fridge'
-                    ? 'bg-[#24563B] p-4'
+                    ? 'bg-[#245C45] p-4'
                     : project.id === 'expense'
                     ? 'bg-[#F4FAF7] p-4'
                     : project.id === 'ssc-wall'
@@ -112,16 +112,25 @@ export default function CaseStudyModal({ project, onClose }) {
                   </p>
                   <div className="flex flex-wrap items-center gap-1.5">
                     {project.pipeline.map((step, i) => (
-                      <span key={step} className="inline-flex items-center gap-1.5">
+                      <span key={step} className="inline-flex items-center gap-1.5 max-w-full">
                         <span className="font-mono-ui text-xs px-2.5 py-1 rounded bg-[var(--paper-2)] border border-[var(--ink)]">
                           {step}
                         </span>
                         {i < project.pipeline.length - 1 && (
-                          <ArrowRight size={13} className="text-[var(--orange)]" />
+                          <ArrowRight size={13} className="text-[var(--orange)] shrink-0" />
                         )}
                       </span>
                     ))}
                   </div>
+                  {project.pipelineBranch && (
+                    <div className="mt-2.5 pl-3 border-l-2 border-dashed border-[var(--cobalt)] flex flex-wrap items-center gap-1.5 text-xs font-mono-ui">
+                      <ArrowDownRight size={14} className="text-[var(--cobalt)] shrink-0" />
+                      <span className="text-[var(--muted)]">from {project.pipelineBranch.from}:</span>
+                      <span className="px-2.5 py-1 rounded bg-[var(--ai-tint)] text-[var(--ink)] border border-[var(--ink)] font-semibold">
+                        {project.pipelineBranch.label}
+                      </span>
+                    </div>
+                  )}
                 </div>
               )}
 
